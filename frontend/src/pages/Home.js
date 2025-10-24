@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, Code2, Database, Layers, Tool } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, Code2, Database, Layers, Wrench } from 'lucide-react';
 import { mockData } from '../mock';
 
 const Home = () => {
