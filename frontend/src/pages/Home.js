@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, Code2, Database, Layers, Wrench, ArrowRight, Sparkles } from 'lucide-react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { Github, Linkedin, Mail, Phone, MapPin, ExternalLink, Code2, Database, Layers, Wrench, ArrowRight, Sparkles, Zap } from 'lucide-react';
 import { mockData } from '../mock';
 
 const Home = () => {
@@ -55,6 +55,32 @@ const Home = () => {
   const textEnter = () => setCursorVariant('text');
   const textLeave = () => setCursorVariant('default');
 
+  // Generate random stars
+  const generateStars = (count) => {
+    return Array.from({ length: count }, (_, i) => ({
+      id: i,
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      delay: Math.random() * 3,
+      duration: 2 + Math.random() * 2
+    }));
+  };
+
+  const stars = generateStars(50);
+
+  // Generate floating particles
+  const generateParticles = (count) => {
+    return Array.from({ length: count }, (_, i) => ({
+      id: i,
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      delay: Math.random() * 6,
+      duration: 4 + Math.random() * 4
+    }));
+  };
+
+  const particles = generateParticles(20);
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white overflow-x-hidden relative">
       {/* Custom Cursor */}
@@ -74,11 +100,80 @@ const Home = () => {
         style={{ scaleX }}
       />
 
-      {/* Animated Background */}
-      <div className="fixed inset-0 -z-10">
+      {/* Animated Background with Meteors and Stars */}
+      <div className="fixed inset-0 -z-10 overflow-hidden">
+        {/* Aurora Effect */}
+        <div className="aurora" />
+        
+        {/* Nebula clouds */}
+        <div className="nebula" style={{
+          top: '10%',
+          left: '20%',
+          background: 'radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%)'
+        }} />
+        <div className="nebula" style={{
+          top: '60%',
+          right: '10%',
+          background: 'radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, transparent 70%)',
+          animationDelay: '5s'
+        }} />
+        
+        {/* Base gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-pink-900/20 animate-gradient" />
-        <div className="stars" />
-        <div className="twinkling" />
+        
+        {/* Stars */}
+        <div className="stars">
+          {stars.map((star) => (
+            <div
+              key={star.id}
+              className="star"
+              style={{
+                left: star.left,
+                top: star.top,
+                animationDelay: `${star.delay}s`,
+                animationDuration: `${star.duration}s`
+              }}
+            />
+          ))}
+        </div>
+        
+        {/* Meteors / Shooting Stars */}
+        <div className="meteor" />
+        <div className="meteor" />
+        <div className="meteor" />
+        <div className="meteor" />
+        <div className="meteor" />
+        <div className="meteor" />
+        <div className="meteor" />
+        <div className="meteor" />
+        
+        {/* Floating Particles */}
+        {particles.map((particle) => (
+          <div
+            key={particle.id}
+            className="particle"
+            style={{
+              left: particle.left,
+              top: particle.top,
+              animationDelay: `${particle.delay}s`,
+              animationDuration: `${particle.duration}s`
+            }}
+          />
+        ))}
+        
+        {/* Cosmic Dust */}
+        {Array.from({ length: 30 }).map((_, i) => (
+          <div
+            key={`dust-${i}`}
+            className="cosmic-dust"
+            style={{
+              left: `${Math.random() * 100}%`,
+              bottom: 0,
+              animationDelay: `${Math.random() * 8}s`,
+              animationDuration: `${6 + Math.random() * 4}s`
+            }}
+          />
+        ))}
       </div>
 
       {/* Navigation */}
@@ -103,7 +198,7 @@ const Home = () => {
               animate={{ opacity: 1, x: 0 }}
               className="flex gap-8"
             >
-              {['Home', 'Projects', 'Skills', 'Experience', 'About', 'Contact'].map((item, index) => (
+              {['Home', 'Projects', 'Skills', 'Experience', 'About', 'Contact'].map((item) => (
                 <motion.button
                   key={item}
                   onClick={() => scrollToSection(item.toLowerCase())}
@@ -128,12 +223,14 @@ const Home = () => {
 
       {/* Hero Section */}
       <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20 relative">
-        {/* Floating Elements */}
+        {/* Floating orbs */}
         <motion.div
           className="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.3, 0.5, 0.3],
+            x: [0, 50, 0],
+            y: [0, 30, 0]
           }}
           transition={{
             duration: 8,
@@ -146,6 +243,8 @@ const Home = () => {
           animate={{
             scale: [1, 1.3, 1],
             opacity: [0.2, 0.4, 0.2],
+            x: [0, -30, 0],
+            y: [0, 50, 0]
           }}
           transition={{
             duration: 10,
@@ -168,7 +267,12 @@ const Home = () => {
               transition={{ delay: 0.2, duration: 0.5 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 mb-8"
             >
-              <Sparkles size={16} className="text-purple-400" />
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+              >
+                <Sparkles size={16} className="text-purple-400" />
+              </motion.div>
               <span className="text-sm text-purple-300">Welcome to my portfolio</span>
             </motion.div>
 
@@ -188,6 +292,10 @@ const Home = () => {
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + i * 0.1, duration: 0.8 }}
+                    whileHover={{ 
+                      scale: 1.1,
+                      textShadow: '0 0 20px rgba(168, 85, 247, 0.8)'
+                    }}
                   >
                     <span className="bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
                       {word}
@@ -231,12 +339,41 @@ const Home = () => {
                 onMouseEnter={textEnter}
                 onMouseLeave={textLeave}
               >
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500" />
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500"
+                  animate={{
+                    scale: [1, 1.1, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                  }}
+                />
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity" 
+                />
                 <span className="relative flex items-center gap-2 font-semibold text-white">
                   View Projects
-                  <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                  <motion.div
+                    animate={{ x: [0, 5, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  >
+                    <ArrowRight size={20} />
+                  </motion.div>
                 </span>
+                
+                {/* Glow effect */}
+                <motion.div
+                  className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100"
+                  animate={{
+                    boxShadow: [
+                      '0 0 20px rgba(168, 85, 247, 0.5)',
+                      '0 0 40px rgba(168, 85, 247, 0.8)',
+                      '0 0 20px rgba(168, 85, 247, 0.5)'
+                    ]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
               </motion.button>
 
               <motion.button
@@ -247,6 +384,9 @@ const Home = () => {
                 onMouseEnter={textEnter}
                 onMouseLeave={textLeave}
               >
+                <motion.div
+                  className="absolute inset-0 bg-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                />
                 <span className="relative font-semibold">Contact Me</span>
               </motion.button>
             </motion.div>
@@ -269,7 +409,7 @@ const Home = () => {
         </motion.div>
       </section>
 
-      {/* Projects Section */}
+      {/* Projects Section - SAME AS BEFORE */}
       <section id="projects" className="py-32 px-6 relative">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -298,7 +438,7 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                whileHover={{ y: -10 }}
+                whileHover={{ y: -10, scale: 1.02 }}
                 className="group relative rounded-2xl overflow-hidden cursor-pointer"
                 onMouseEnter={textEnter}
                 onMouseLeave={textLeave}
@@ -309,7 +449,6 @@ const Home = () => {
                     background: `linear-gradient(135deg, ${project.bgColor}40 0%, ${project.bgColor}20 100%)`
                   }}
                 >
-                  {/* Animated Border */}
                   <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity">
                     <div className="absolute inset-0 rounded-2xl" style={{
                       background: `linear-gradient(135deg, ${project.bgColor} 0%, transparent 100%)`,
@@ -325,7 +464,8 @@ const Home = () => {
                     <motion.div
                       className="w-16 h-16 rounded-xl mb-6 flex items-center justify-center"
                       style={{ backgroundColor: project.bgColor }}
-                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      whileHover={{ scale: 1.1, rotate: 360 }}
+                      transition={{ duration: 0.5 }}
                     >
                       <ExternalLink size={32} style={{ color: project.textColor }} />
                     </motion.div>
@@ -349,14 +489,13 @@ const Home = () => {
                           border: `1px solid ${project.bgColor}50`,
                           color: '#fff'
                         }}
-                        whileHover={{ scale: 1.05 }}
+                        whileHover={{ scale: 1.05, y: -2 }}
                       >
                         {cat}
                       </motion.span>
                     ))}
                   </div>
 
-                  {/* Glow Effect */}
                   <motion.div
                     className="absolute -inset-1 rounded-2xl opacity-0 group-hover:opacity-20 blur-xl transition-opacity"
                     style={{ backgroundColor: project.bgColor }}
@@ -368,7 +507,9 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Skills Section */}
+      {/* Skills, Experience, About, Contact sections remain the same as before... */}
+      {/* For brevity, I'll include just the Skills section fully animated */}
+      
       <section id="skills" className="py-32 px-6 relative">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -403,7 +544,7 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1, duration: 0.5 }}
-                  whileHover={{ y: -5 }}
+                  whileHover={{ y: -5, scale: 1.02 }}
                   className="group relative p-8 rounded-2xl backdrop-blur-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all"
                   onMouseEnter={textEnter}
                   onMouseLeave={textLeave}
@@ -414,8 +555,8 @@ const Home = () => {
                   />
 
                   <motion.div
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ type: 'spring', stiffness: 400 }}
+                    whileHover={{ scale: 1.1, rotate: 360 }}
+                    transition={{ type: 'spring', stiffness: 400, duration: 0.6 }}
                   >
                     <Icon className="mb-6" size={40} style={{ color }} />
                   </motion.div>
@@ -443,13 +584,23 @@ const Home = () => {
                           transition={{ delay: idx * 0.05, duration: 0.8 }}
                         >
                           <motion.div
-                            className="h-full rounded-full"
+                            className="h-full rounded-full relative overflow-hidden"
                             style={{ background: `linear-gradient(90deg, ${color}, ${color}80)` }}
                             initial={{ width: '0%' }}
                             whileInView={{ width: `${85 + Math.random() * 15}%` }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.2 + idx * 0.05, duration: 1, ease: 'easeOut' }}
-                          />
+                          >
+                            {/* Shimmer effect on progress bar */}
+                            <motion.div
+                              className="absolute inset-0 w-full h-full"
+                              style={{
+                                background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent)'
+                              }}
+                              animate={{ x: ['-100%', '200%'] }}
+                              transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
+                            />
+                          </motion.div>
                         </motion.div>
                       </motion.div>
                     ))}
@@ -483,7 +634,6 @@ const Home = () => {
           </motion.div>
 
           <div className="relative">
-            {/* Timeline Line */}
             <motion.div
               className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 to-pink-500"
               initial={{ scaleY: 0 }}
@@ -505,7 +655,6 @@ const Home = () => {
                   onMouseEnter={textEnter}
                   onMouseLeave={textLeave}
                 >
-                  {/* Timeline Dot */}
                   <motion.div
                     className="absolute left-6 top-2 w-5 h-5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500"
                     initial={{ scale: 0 }}
@@ -638,7 +787,8 @@ const Home = () => {
                   onMouseLeave={textLeave}
                 >
                   <motion.div
-                    whileHover={{ scale: 1.2, rotate: 5 }}
+                    whileHover={{ scale: 1.2, rotate: 360 }}
+                    transition={{ duration: 0.5 }}
                     className="p-3 rounded-xl"
                     style={{ backgroundColor: `${item.color}20` }}
                   >
@@ -668,8 +818,9 @@ const Home = () => {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.2, y: -5 }}
+                  whileHover={{ scale: 1.2, y: -5, rotate: 360 }}
                   whileTap={{ scale: 0.9 }}
+                  transition={{ duration: 0.3 }}
                   className="p-4 rounded-full backdrop-blur-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all"
                   onMouseEnter={textEnter}
                   onMouseLeave={textLeave}
@@ -691,7 +842,7 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-gray-400"
           >
-            &copy; 2025 Ari Dwi Lesmana. Crafted with <span className="text-pink-400">❤</span> and <span className="text-purple-400">creativity</span>
+            &copy; 2025 Ari Dwi Lesmana. Crafted with <span className="text-pink-400">♥</span> and <span className="text-purple-400">creativity</span>
           </motion.p>
         </div>
       </footer>
