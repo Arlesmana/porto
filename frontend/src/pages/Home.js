@@ -188,7 +188,7 @@ const Home = () => {
           </motion.h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {mockData.skills.map((skillGroup, index) => {
-              const icons = [Code2, Layers, Database, Tool];
+              const icons = [Code2, Layers, Database, Wrench];
               const Icon = icons[index];
               return (
                 <motion.div
